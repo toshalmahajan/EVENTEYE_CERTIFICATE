@@ -1,0 +1,157 @@
+:root {
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+    --success: #4cc9f0;
+    --light: #f8f9fa;
+    --dark: #212529;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f7fb;
+    color: #333;
+}
+
+.sidebar {
+    background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    min-height: 100vh;
+    padding-top: 20px;
+}
+
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    padding: 12px 20px;
+    margin: 5px 0;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+.sidebar .nav-link i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.certificate-template {
+    border: 15px solid #f0e6d2;
+    padding: 40px;
+    text-align: center;
+    background-color: #fffaf0;
+    font-family: 'Times New Roman', serif;
+    min-height: 400px;
+    position: relative;
+}
+
+.certificate-border {
+    border: 2px solid #8b4513;
+    padding: 30px;
+    height: 100%;
+    position: relative;
+}
+
+.certificate-header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #8b4513;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.certificate-body h2 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin: 20px 0;
+    text-decoration: underline;
+}
+
+.certificate-body h3 {
+    font-size: 1.5rem;
+    color: #34495e;
+    margin: 15px 0;
+}
+
+.certificate-body .organizer {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.certificate-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-top: 60px;
+}
+
+.signature-line {
+    width: 200px;
+    border-bottom: 2px solid #8b4513;
+    margin-bottom: 5px;
+}
+
+.certificate-id {
+    text-align: right;
+}
+
+.border-left-primary {
+    border-left: 4px solid var(--primary) !important;
+}
+
+.border-left-success {
+    border-left: 4px solid #28a745 !important;
+}
+
+.border-left-info {
+    border-left: 4px solid #17a2b8 !important;
+}
+
+.border-left-warning {
+    border-left: 4px solid #ffc107 !important;
+}
+
+.content-section {
+    animation: fadeIn 0.5s ease-in;
+}
+
+.loading-spinner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.status-delivered {
+    background-color: #28a745 !important;
+}
+
+.status-pending {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+.status-failed {
+    background-color: #dc3545 !important;
+}

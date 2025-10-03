@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventEye - Certificate Automation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-certificate"></i> EventEye Certificates
+            </a>
+            <div class="navbar-text">
+                <span id="connectionStatus" class="badge bg-success">Connected</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 sidebar bg-dark text-white">
+                <div class="sidebar-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#dashboard">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#certificates">
+                                <i class="fas fa-certificate"></i> Certificates
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#participants">
+                                <i class="fas fa-users"></i> Participants
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#templates">
+                                <i class="fas fa-palette"></i> Templates
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Dashboard</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="app.refreshData()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-primary shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                                Total Events</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalEvents">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-success shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                                                Participants</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalParticipants">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-users fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                                                Certificates Generated</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalCertificates">0</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-certificate fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2">
+                                            <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                                Delivery Rate</div>
+                                            <div class="h5 mb-0 font-weight-bold text-gray-800" id="deliveryRate">0%</div>
+                                        </div>
+                                        <div class="col-auto">
+                                            <i class="fas fa-paper-plane fa-2x text-gray-300"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h4>Quick Actions</h4>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-primary w-100" onclick="app.showSection('certificates')">
+                                        <i class="fas fa-plus"></i> Create Certificate
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-success w-100" onclick="app.uploadParticipants()">
+                                        <i class="fas fa-upload"></i> Upload Participants
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-info w-100" onclick="app.showSection('templates')">
+                                        <i class="fas fa-palette"></i> Design Template
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <button class="btn btn-warning w-100" onclick="app.sendBulkCertificates()">
+                                        <i class="fas fa-paper-plane"></i> Send Bulk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Recent Certificate Activity</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="recentActivity">
+                                        <p class="text-muted">No recent activity</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Certificates Section -->
+                <section id="certificates" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Certificate Management</h1>
+                        <button class="btn btn-primary" onclick="app.resetCertificateForm()">
+                            <i class="fas fa-plus"></i> New Certificate
+                        </button>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Certificate Preview</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="certificatePreview" class="certificate-template">
+                                        <div class="certificate-border">
+                                            <div class="certificate-header">
+                                                <h1>CERTIFICATE OF PARTICIPATION</h1>
+                                            </div>
+                                            <div class="certificate-body">
+                                                <p>This is to certify that</p>
+                                                <h2 id="previewName">[Participant Name]</h2>
+                                                <p>has successfully participated in</p>
+                                                <h3 id="previewEvent">[Event Name]</h3>
+                                                <p>held on <span id="previewDate">[Event Date]</span></p>
+                                                <p class="organizer">Organized by <span id="previewOrganizer">[Organizer Name]</span></p>
+                                            </div>
+                                            <div class="certificate-footer">
+                                                <div class="signature">
+                                                    <div class="signature-line"></div>
+                                                    <p>Organizer Signature</p>
+                                                </div>
+                                                <div class="certificate-id">
+                                                    <small>Certificate ID: <span id="previewCertId">EVT-001</span></small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Certificate Details</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="certificateForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Participant Name *</label>
+                                            <input type="text" class="form-control" id="participantName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Email *</label>
+                                            <input type="email" class="form-control" id="participantEmail" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Event Name *</label>
+                                            <input type="text" class="form-control" id="eventName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Event Date *</label>
+                                            <input type="date" class="form-control" id="eventDate" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Organizer Name *</label>
+                                            <input type="text" class="form-control" id="organizerName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Certificate Template</label>
+                                            <select class="form-select" id="certificateTemplate">
+                                                <option value="classic">Classic Design</option>
+                                                <option value="modern">Modern Design</option>
+                                                <option value="elegant">Elegant Design</option>
+                                            </select>
+                                        </div>
+                                        <div class="d-grid gap-2">
+                                            <button type="submit" class="btn btn-success">
+                                                <i class="fas fa-download"></i> Generate & Download
+                                            </button>
+                                            <button type="button" class="btn btn-primary" onclick="app.generateAndSend()">
+                                                <i class="fas fa-paper-plane"></i> Generate & Send Email
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Participants Section -->
+                <section id="participants" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Participant Management</h1>
+                        <div>
+                            <button class="btn btn-primary" onclick="app.uploadParticipants()">
+                                <i class="fas fa-upload"></i> Upload CSV
+                            </button>
+                            <button class="btn btn-success" onclick="app.exportParticipants()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped" id="participantsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email</th>
+                                            <th>Event</th>
+                                            <th>Certificate Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Participants will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Templates Section -->
+                <section id="templates" class="content-section" style="display: none;">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Certificate Templates</h1>
+                        <button class="btn btn-primary" onclick="app.createNewTemplate()">
+                            <i class="fas fa-plus"></i> New Template
+                        </button>
+                    </div>
+
+                    <div class="row" id="templatesGrid">
+                        <!-- Templates will be loaded here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
